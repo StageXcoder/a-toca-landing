@@ -49,9 +49,10 @@ header.top a.mini{min-height:40px;padding:0 16px;border-radius:999px;background:
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
 .facts span{background:rgba(255,253,247,.55);border-radius:16px;padding:10px 8px;text-align:center;font-size:12px;line-height:1.25;color:var(--esc)}
 .facts b{display:block;font-family:"Clash Grotesk",Roboto;font-size:22px}
-.stage{position:relative;margin-top:18px;height:400px;display:flex;justify-content:center}
-.stage .blob{position:absolute;bottom:-160px;width:420px;height:420px;border-radius:50%;background:var(--rosa)}
-.stage .phone{position:relative;width:230px;transform:rotate(-3deg)}
+.stage{position:relative;margin-top:18px;padding-bottom:36px;display:flex;justify-content:center;overflow:hidden}
+.stage .blob{position:absolute;bottom:-200px;left:50%;margin-left:-210px;width:420px;height:420px;border-radius:50%;background:var(--rosa)}
+.stage .phone{position:relative;width:230px;flex:none}
+.stage .screen{height:461px}
 .seals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:24px 16px 0;position:relative;z-index:2}
 .seals .chip{box-shadow:0 8px 18px -8px rgba(21,63,27,.45);animation:bob 4s ease-in-out infinite}
 .seals .mod{box-shadow:inset 0 0 0 2px var(--esc),0 8px 18px -8px rgba(21,63,27,.45)}
@@ -60,9 +61,9 @@ header.top a.mini{min-height:40px;padding:0 16px;border-radius:999px;background:
 
 /* celular */
 .phone{background:#101410;border-radius:38px;padding:9px;box-shadow:0 30px 60px -24px rgba(21,63,27,.6),inset 0 0 0 2px #2A302A}
-.screen{border-radius:30px;overflow-y:auto;overflow-x:hidden;aspect-ratio:402/874;background:#fff;scrollbar-width:none;overscroll-behavior:contain}
+.screen{border-radius:30px;overflow-y:auto;overflow-x:hidden;height:504px;background:#fff;scrollbar-width:none;overscroll-behavior:contain}
 .screen::-webkit-scrollbar{display:none}
-.screen img{width:100%;height:auto}
+.screen img{width:100%;height:auto;display:block}
 
 /* letreiro */
 .strip{background:var(--esc);color:var(--cr);padding:14px 0;overflow:hidden;font-weight:500;font-size:15px}
@@ -114,6 +115,7 @@ header.top a.mini{min-height:40px;padding:0 16px;border-radius:999px;background:
 .pill{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(249,242,224,.1);color:var(--cr);font-weight:500;font-size:15px}
 .pill[aria-selected=true]{background:var(--am);color:var(--esc);font-weight:700}
 .tphone{width:250px;margin:22px auto 0}
+.tphone .screen{height:504px}
 .hint{text-align:center;font-size:13px;color:#9FB59C;margin-top:10px}
 .tdesc{margin-top:18px}
 .tdesc h3{color:var(--am);font-size:26px;margin-bottom:10px}
