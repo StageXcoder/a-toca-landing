@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Toca — alimentação e cuidados para o seu pet</title>
-<meta name="claude:search" content="Landing page do aplicativo A Toca, um app de alimentação e cuidados para coelhos, porquinhos-da-índia, hamsters e outros pets pequenos. A pessoa navega pelas telas do app num celular interativo, compara planos e entra na lista de espera. Visual em cartões coloridos verde, amarelo, rosa e roxo, com mascotes ilustrados.">
+<meta name="claude:search" content="Landing page do aplicativo A Toca, um app de alimentação e cuidados para coelhos e pequenos roedores, como porquinhos-da-índia, hamsters e chinchilas. A pessoa navega pelas telas do app num celular interativo, compara planos e entra na lista de espera. Visual em cartões coloridos verde, amarelo, rosa e roxo, com mascotes ilustrados.">
 <script>
 /* celular sem pedido da versão de computador: vai para a versão mobile */
 (function(){try{var q=location.search;if(q.indexOf('desktop')<0&&window.matchMedia('(max-width: 767px)').matches){location.replace('m.html'+location.hash)}}catch(e){}})();
@@ -17,6 +17,10 @@
 @font-face{font-family:"Clash Grotesk";src:url("img/ClashGrotesk-Medium.otf") format("opentype");font-weight:500;font-display:swap}
 :root{color-scheme:light;--esc:#153F1B;--verde:#00893B;--am:#F2A516;--cr:#F9F2E0;--br:#FFFDF7;--rosa:#F57BA8;--roxo:#7A63FF;--lar:#FF9455;--lima:#B0C90D;--red:#D84A49;--txt:#2F3A2F;--r:32px}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}}
+
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--cr);color:var(--txt);font:17px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Clash Grotesk",Roboto,Arial,sans-serif;font-weight:600;color:var(--esc);line-height:1.05;margin:0;letter-spacing:-.01em}
@@ -41,7 +45,7 @@ section{padding:88px 0}
 .card{border-radius:var(--r);padding:32px;position:relative;overflow:hidden}
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:50;background:rgba(249,242,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(21,63,27,.08)}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(249,242,224,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(21,63,27,.08)}
 nav.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
 nav.top .logo img{height:38px;width:auto}
 nav.top ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
@@ -235,9 +239,9 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   <div class="wrap bento">
     <div class="card h-main">
       <div style="display:flex;flex-direction:column;gap:22px">
-        <span class="chip mod" style="align-self:flex-start">Para coelhos, porquinhos-da-índia e outros pets pequenos</span>
+        <span class="chip mod" style="align-self:flex-start">Para coelhos e pequenos roedores</span>
         <h1>Ele pode comer isso? Agora você sabe na hora.</h1>
-        <p class="lead">A Toca reúne tudo o que um pet pequeno precisa num app só: o que ele pode comer, a dieta do dia, lembretes, saúde e uma comunidade de tutores.</p>
+        <p class="lead">A Toca reúne tudo o que coelhos e pequenos roedores precisam num app só: o que ele pode comer, a dieta do dia, lembretes, saúde e uma comunidade de tutores.</p>
       </div>
       <div class="row">
         <a class="btn am" href="#baixar">Começar 7 dias grátis</a>
