@@ -229,3 +229,4 @@ header.top .hr{display:flex;align-items:center;gap:6px}
 .tphoto{margin:18px 0 0}
 .tphoto img{width:100%;height:auto;border-radius:22px;display:block}
 .tphoto figcaption{font-size:12.5px;color:#B9CCB5;margin-top:8px}
+.mem img{grid-row:span 4}
