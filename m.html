@@ -13,189 +13,17 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<style>
-@font-face{font-family:"Clash Grotesk";src:url("img/ClashGrotesk-Semibold.otf") format("opentype");font-weight:600;font-display:swap}
-:root{color-scheme:light;--esc:#153F1B;--verde:#00893B;--am:#F2A516;--cr:#F9F2E0;--br:#FFFDF7;--rosa:#F57BA8;--roxo:#7A63FF;--lima:#B0C90D;--red:#D84A49;--txt:#2F3A2F;--safe:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow-x:hidden}
-@supports (overflow:clip){body{overflow-x:clip}}
-
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--cr);color:var(--txt);font:16px/1.5 Roboto,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--safe))}
-h1,h2,h3{font-family:"Clash Grotesk",Roboto,Arial,sans-serif;font-weight:600;color:var(--esc);line-height:1.05;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(34px,10vw,44px)}h2{font-size:clamp(28px,8vw,34px)}h3{font-size:21px}
-p{margin:0}a{color:inherit}img{display:block;max-width:100%}button{font:inherit;cursor:pointer;color:inherit}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:12px}
-.pad{padding:0 20px}
-section{padding:52px 0}
-.sub{margin-top:10px;font-size:16px;color:#4A554A}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;width:100%}
-.btn:active{transform:scale(.98)}
-.pri{background:var(--verde);color:#fff}.am{background:var(--am);color:var(--esc)}.ghost{background:transparent;border:2px solid var(--esc);color:var(--esc)}.light{background:var(--br);color:var(--esc)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
-.ok{background:var(--verde);color:#fff}.mod{background:var(--am);color:var(--esc)}.no{background:var(--red);color:#fff}
-
-/* topo */
-header.top{position:sticky;top:0;z-index:40;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(242,165,22,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-header.top img{height:30px;width:auto}
-header.top a.mini{min-height:40px;padding:0 16px;border-radius:999px;background:var(--esc);color:var(--cr);font-weight:700;font-size:14px;display:flex;align-items:center;text-decoration:none}
-
-/* herói */
-.hero{background:var(--am);padding:14px 0 0;overflow:hidden}
-.hero .tag{display:inline-block;background:var(--esc);color:var(--am);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:14px}
-.hero p.lead{margin:14px 0 20px;color:var(--esc);font-size:16px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.facts span{background:rgba(255,253,247,.55);border-radius:16px;padding:10px 8px;text-align:center;font-size:12px;line-height:1.25;color:var(--esc)}
-.facts b{display:block;font-family:"Clash Grotesk",Roboto;font-size:22px}
-.stage{position:relative;margin-top:18px;padding-bottom:36px;display:flex;justify-content:center;overflow:hidden}
-.stage .blob{position:absolute;bottom:-200px;left:50%;margin-left:-210px;width:420px;height:420px;border-radius:50%;background:var(--rosa)}
-.stage .phone{position:relative;width:230px;flex:none}
-.stage .screen{height:461px}
-.seals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:24px 16px 0;position:relative;z-index:2}
-.seals .chip{box-shadow:0 8px 18px -8px rgba(21,63,27,.45);animation:bob 4s ease-in-out infinite}
-.seals .mod{box-shadow:inset 0 0 0 2px var(--esc),0 8px 18px -8px rgba(21,63,27,.45)}
-.seals .chip:nth-child(2){animation-delay:.7s}.seals .chip:nth-child(3){animation-delay:1.4s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-
-/* celular */
-.phone{background:#101410;border-radius:38px;padding:9px;box-shadow:0 30px 60px -24px rgba(21,63,27,.6),inset 0 0 0 2px #2A302A}
-.screen{position:relative;border-radius:30px;overflow:hidden;height:504px;background:#fff;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
-.screen img{width:100%;height:auto;display:block;will-change:transform}
-.screen img.pan{animation:pan var(--t,16s) ease-in-out infinite}
-@keyframes pan{0%,14%{transform:translateY(0)}46%,60%{transform:translateY(var(--d,0px))}92%,100%{transform:translateY(0)}}
-
-/* letreiro */
-.strip{background:var(--esc);color:var(--cr);padding:14px 0;overflow:hidden;font-weight:500;font-size:15px}
-.marq{display:flex;width:max-content;animation:marq 24s linear infinite}
-.mgrp{display:flex;flex:none}
-.mgrp span{display:flex;align-items:center;gap:10px;padding-right:36px;white-space:nowrap}
-.strip i{width:8px;height:8px;border-radius:50%;background:var(--am);flex:none}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* carrosséis */
-.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 20px 6px;scrollbar-width:none;scroll-padding:0 20px}
-.rail::-webkit-scrollbar{display:none}
-.rail>*{flex:0 0 84%;scroll-snap-align:start}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(21,63,27,.25);transition:all .25s}
-.dots button[aria-current=true]{width:24px;background:var(--esc)}
-.dots button::before{content:"";position:absolute;inset:-14px}
-.dots button{position:relative}
-
-/* benefícios */
-.ben{border-radius:28px;padding:22px;min-height:360px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
-.ben h3{margin-bottom:8px;font-size:22px}.ben p{font-size:15px}
-.ben .art{height:96px;width:auto;margin:0 -6px -22px auto;flex:none}
-.ben .art.sm{height:80px}
-.viz{background:var(--br);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--esc)}
-.seals .chip{align-self:flex-start}
-.mtr{margin-top:4px}
-.mtr .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--am) 50%,var(--verde));position:relative;margin:8px 0}
-.mtr i{position:absolute;top:50%;width:8px;height:22px;border-radius:5px;background:var(--esc);border:2px solid #fff;transform:translate(-50%,-50%)}
-.mtr .ends{display:flex;justify-content:space-between;font-size:12px;color:#5B635B}
-.times{display:flex;gap:8px;flex-wrap:wrap}
-.times span{background:rgba(255,253,247,.75);color:var(--esc);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
-.list b{font-family:"Clash Grotesk",Roboto;font-weight:600;font-size:18px}
-.list span{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
-.list span::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid rgba(21,63,27,.3);flex:none;box-sizing:border-box}
-.list span.done{text-decoration:line-through;color:#6B746B}
-.list span.done::before{background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--verde)}
-.chat span{max-width:90%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.4}
-.chat .me{align-self:flex-end;background:var(--cr);border-bottom-right-radius:6px}
-.chat .bot{align-self:flex-start;background:#7B1E4B;color:#fff;border-bottom-left-radius:6px}
-.vrow{display:flex;align-items:flex-end;gap:10px;margin-top:auto}
-.vrow .viz{flex:1}
-
-/* tour */
-.tour{background:var(--esc);color:var(--cr)}
-.tour h2{color:var(--cr)}.tour .sub{color:#C9D9C6}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:20px 20px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(249,242,224,.1);color:var(--cr);font-weight:500;font-size:15px}
-.pill[aria-selected=true]{background:var(--am);color:var(--esc);font-weight:700}
-.tphone{width:250px;margin:22px auto 0}
-.tphone .screen{height:504px}
-.hint{text-align:center;font-size:13px;color:#9FB59C;margin-top:10px}
-.tdesc{margin-top:18px}
-.tdesc h3{color:var(--am);font-size:26px;margin-bottom:10px}
-.tdesc p{color:#DCE8D9}
-.tdesc ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
-.tdesc li{display:flex;gap:10px;color:#DCE8D9;font-size:15px}
-.tdesc li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
-.tnav{display:flex;gap:10px;margin-top:22px}
-.tnav button{flex:1;min-height:48px;border-radius:999px;border:2px solid rgba(249,242,224,.3);background:transparent;color:var(--cr);font-weight:700}
-
-/* depoimentos */
-.rev{background:var(--lima)}
-.quote{background:var(--br);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px;justify-content:space-between;margin:0}
-.quote p{font-size:17px;color:var(--esc)}
-.stars{color:var(--am);letter-spacing:2px}
-.who{display:flex;gap:12px;align-items:center}
-.who img{width:48px;height:48px;border-radius:50%;object-fit:contain;padding:3px}
-.who b{display:block;color:var(--esc);font-size:15px}.who span{font-size:13px;color:#5B635B}
-.note{font-size:13px;color:var(--esc);margin-top:8px}
-
-/* planos */
-.toggle{display:flex;background:var(--br);border-radius:999px;padding:5px;margin-top:20px;border:1px solid rgba(21,63,27,.1)}
-.toggle button{flex:1;border:0;background:transparent;min-height:44px;border-radius:999px;font-weight:700;color:var(--esc)}
-.toggle button[aria-pressed=true]{background:var(--esc);color:var(--cr)}
-.save{background:var(--am);color:var(--esc);font-size:11px;padding:2px 6px;border-radius:99px;margin-left:4px}
-.plan{border-radius:28px;padding:24px;margin-top:14px;display:flex;flex-direction:column;gap:14px;position:relative}
-.plan.vip{background:var(--esc);color:var(--cr)}.plan.vip h3{color:var(--am)}
-.plan.free{background:var(--br)}
-.price{font-family:"Clash Grotesk",Roboto;font-size:42px;font-weight:600;color:var(--esc);line-height:1}
-.vip .price{color:var(--cr)}.price small{font:500 16px Roboto}
-.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.plan li{display:flex;gap:8px}.plan li::before{content:"✓";color:var(--verde);font-weight:700}.vip li::before{color:var(--am)}
-.ptag{position:absolute;top:22px;right:22px;background:var(--rosa);color:var(--esc);font-weight:700;font-size:12px;padding:5px 10px;border-radius:99px}
-
-/* faq */
-details{background:var(--br);border-radius:20px;padding:2px 18px;margin-top:10px}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;font-weight:700;color:var(--esc);cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;font-weight:400;flex:none;transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 16px;font-size:15px}
-
-/* final */
-.final{background:var(--verde);color:#fff;padding:48px 0 0;overflow:hidden}
-.final h2{color:#fff}.final .sub{color:#E3F2E6}
-form.wl{display:flex;flex-direction:column;gap:10px;margin-top:20px}
-form.wl input{min-height:52px;border-radius:999px;border:0;padding:0 20px;font-size:16px;color:var(--esc);width:100%}
-.thanks{display:none;background:rgba(255,255,255,.15);border-radius:16px;padding:14px 16px;margin-top:12px;font-size:15px}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.final img.art{height:200px;width:auto;margin:20px auto 0}
-
-footer{background:var(--esc);color:#C9D6C6;padding:32px 20px;font-size:14px;display:flex;flex-direction:column;gap:12px}
-footer img{height:28px;width:auto;align-self:flex-start;filter:brightness(0) invert(.93) sepia(.3)}
-footer a{color:var(--am)}
-
-/* barra fixa */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + var(--safe));background:rgba(249,242,224,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(21,63,27,.1);display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .3s}
-.dock.show{transform:none}
-.dock .info{flex:1;font-size:13px;line-height:1.25;color:var(--esc)}
-.dock .info b{display:block;font-size:15px}
-.dock .btn{width:auto;flex:none}
-@media(max-width:359px){.dock .info{font-size:0}.dock .info b{font-size:15px}}
-
-dialog{border:0;border-radius:28px;padding:0;width:calc(100% - 32px);max-width:400px;background:var(--cr)}
-dialog::backdrop{background:rgba(21,63,27,.55)}
-.mbody{padding:30px 24px 24px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center}
-.mbody img{height:100px;width:auto}
-.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--br);font-size:22px;color:var(--esc)}
-.hop{animation:hop .6s ease}
-@keyframes hop{30%{transform:translateY(-30px) rotate(-6deg)}60%{transform:none}80%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.marq{width:auto;flex-wrap:wrap;justify-content:center}.mgrp+.mgrp{display:none}.mgrp{flex-wrap:wrap;justify-content:center;gap:8px 0}}
-</style>
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
 <header class="top">
   <a href="#inicio" aria-label="A Toca, início"><img src="img/logo.png" alt="A Toca"></a>
-  <a class="mini" href="#baixar">Baixar grátis</a>
+  <div class="hr"><a class="mini" href="#baixar">Baixar grátis</a><button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Principal" hidden>
+  <a href="#sobre">Sobre o projeto</a><a href="#problema">Problema</a><a href="#publico">Público-alvo</a><a href="#recursos">Recursos</a><a href="#tour">Telas do app</a><a href="#equipe">Equipe</a>
+</nav>
 
 <section class="hero" id="inicio" style="padding-bottom:0">
   <div class="pad">
@@ -212,8 +40,10 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   <div class="seals" aria-label="Selos do app: Permitido, Com moderação, Não recomendado"><span class="chip ok">✓ Permitido</span><span class="chip mod">! Com moderação</span><span class="chip no">× Não recomendado</span></div>
   <div class="stage">
     <div class="blob"></div>
-    <div class="phone"><div class="screen"><img src="img/app-home.png" alt="Tela inicial do A Toca com o perfil do coelho Oreo"></div></div>
+    <div class="phone"><div class="screen hcar" id="hcar" role="region" aria-roledescription="carrossel" aria-label="Telas do app"><div class="htrack" id="htrack"><img src="img/app-home.png" alt="Tela Início do app A Toca" data-n="Início"><img src="img/app-alim.png" alt="Tela Alimentação do app A Toca" data-n="Alimentação"><img src="img/app-detalhe.png" alt="Tela Detalhe do alimento do app A Toca" data-n="Detalhe do alimento"><img src="img/app-ia.png" alt="Tela Assistente do app A Toca" data-n="Assistente"><img src="img/app-areapet.png" alt="Tela Área pet do app A Toca" data-n="Área pet"><img src="img/app-comunidade.png" alt="Tela Comunidade do app A Toca" data-n="Comunidade"></div></div></div>
   </div>
+  <div class="hctrl"><button id="hprev" aria-label="Tela anterior">‹</button><span class="hcap" id="hcap" aria-live="polite">Início</span><button id="hnext" aria-label="Próxima tela">›</button></div>
+  <div class="hdots" id="hdots"></div>
 </section>
 
 <div class="strip" aria-label="Alimentos classificados por espécie. Assistente de IA 24 horas. Telemedicina com veterinários. 100% em português. Dieta com horários e porções. Comunidade de tutores.">
@@ -222,6 +52,33 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
     <div class="mgrp"><span><i></i>Alimentos classificados por espécie</span><span><i></i>Assistente de IA 24 horas</span><span><i></i>Telemedicina com veterinários</span><span><i></i>100% em português</span><span><i></i>Dieta com horários e porções</span><span><i></i>Comunidade de tutores</span></div>
   </div>
 </div>
+
+<section id="sobre">
+  <div class="pad">
+    <h2>Um app feito para quem cuida dos pequenos.</h2>
+    <p class="sub">A Toca nasceu no Projeto Integrador: Interface, do curso de Design Digital da PUC-Campinas, em parceria com a Levva, dentro da temática “Promovendo acesso à alimentação saudável”. Pesquisando o tema, percebemos que tutores de coelhos e pequenos roedores quase não têm ferramentas pensadas para eles.</p>
+    <div class="obj"><h3>Nossos objetivos</h3><ul><li>Ajudar o tutor a saber o que o pet pode comer</li><li>Organizar a rotina de cuidados num só lugar</li><li>Aproximar tutores, veterinários e a comunidade</li></ul></div>
+  </div>
+</section>
+
+<section class="prob" id="problema">
+  <div class="pad">
+    <h2>O problema: informação demais, certeza de menos.</h2>
+    <p class="sub">A dúvida mais comum parece simples: <b>“Meu coelho pode comer alface?”</b> A resposta, na internet, quase nunca é.</p>
+    <div class="pains"><div class="pain"><span class="pn">1</span><div><h3>Informação espalhada</h3><p>Sites, vídeos e grupos dizem coisas diferentes sobre o mesmo alimento.</p></div></div><div class="pain"><span class="pn">2</span><div><h3>Erros que custam caro</h3><p>Um alimento errado pode causar problemas digestivos sérios em coelhos e roedores.</p></div></div><div class="pain"><span class="pn">3</span><div><h3>Rotina difícil de manter</h3><p>Feno, água, ração, peso e consultas: é fácil esquecer alguma coisa.</p></div></div><div class="pain"><span class="pn">4</span><div><h3>Pouco apoio especializado</h3><p>Nem todo veterinário atende pets exóticos, e a dúvida aparece a qualquer hora.</p></div></div></div>
+    <div class="nums"><div><b>2,17 mi</b><span>roedores de estimação no Brasil (2014)</span></div><div><b>468 mil</b><span>coelhos de estimação no Brasil (2021)</span></div></div>
+    <p class="note2">Dados levantados pelo grupo na pesquisa do projeto.</p>
+  </div>
+</section>
+
+<section id="publico">
+  <div class="pad">
+    <h2>Para quem é a A Toca.</h2>
+    <p class="sub">Tutores de coelhos e pequenos roedores que querem cuidar bem, sem virar especialistas.</p>
+    <div class="species"><span>Coelhos</span><span>Porquinhos-da-índia</span><span>Chinchilas</span><span>Gerbils</span><span>Hamsters</span></div>
+    <div class="pers"><div class="per"><img src="img/coelho_t.png" alt="" style="background:var(--rosa)"><div><h3>Tutor de primeira viagem</h3><p>Adotou há pouco tempo e ainda está aprendendo o que o pet pode comer.</p></div></div><div class="per"><img src="img/porquinho_t.png" alt="" style="background:var(--am)"><div><h3>Tutor dedicado</h3><p>Já cuida há anos e quer dieta, peso e consultas organizados num só lugar.</p></div></div><div class="per"><img src="img/chinchila_t.png" alt="" style="background:var(--roxo)"><div><h3>Família com mais de um pet</h3><p>Cuida de espécies diferentes e precisa de orientações separadas para cada uma.</p></div></div></div>
+  </div>
+</section>
 
 <section id="recursos">
   <div class="pad"><h2>Menos dúvida, mais cuidado.</h2><p class="sub">Deslize para ver tudo o que a A Toca faz.</p></div>
@@ -292,6 +149,15 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   </div>
 </section>
 
+<section class="team" id="equipe">
+  <div class="pad">
+    <h2>Quem fez a A Toca.</h2>
+    <p class="sub">Estudantes de Design Digital da PUC-Campinas.</p>
+    <!-- CONTATOS: troque os links COLOQUE-AQUI pelos perfis reais de cada integrante -->
+    <div class="members"><div class="mem"><img src="img/img5667_t.png" alt="" style="background:var(--rosa)"><h3>Ana Beatriz</h3><p>Solução e benchmark</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div><div class="mem"><img src="img/porquinho_t.png" alt="" style="background:var(--am)"><h3>Isabella Faustino</h3><p>Problema e contexto</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div><div class="mem"><img src="img/coelho_t.png" alt="" style="background:var(--lima)"><h3>Pietro Lucas Soares</h3><p>Marca, processo de design e style guide</p><div class="links"><a href="https://github.com/StageXcoder" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="mem"><img src="img/espia_t.png" alt="" style="background:var(--roxo)"><h3>Pietro Floresti</h3><p>Identidade visual e ilustrações</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div><div class="mem"><img src="img/chinchila_t.png" alt="" style="background:var(--verde)"><h3>Stefanie Faria</h3><p>Validação e acessibilidade</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div></div>
+  </div>
+</section>
+
 <section class="final" id="baixar">
   <div class="pad">
     <h2>Seu pet merece uma toca segura.</h2>
@@ -329,77 +195,6 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   </div>
 </dialog>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-
-/* carrosséis com pontinhos */
-function rail(railSel,dotsSel){
- const r=$(railSel),d=$(dotsSel),items=[...r.children];
- d.innerHTML=items.map((_,i)=>`<button aria-label="Item ${i+1}" aria-current="${i===0}"></button>`).join('');
- const bs=[...d.children];
- bs.forEach((b,i)=>b.addEventListener('click',()=>r.scrollTo({left:items[i].offsetLeft-20,behavior:'smooth'})));
- let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const x=r.scrollLeft;let k=0,best=1e9;items.forEach((it,i)=>{const dd=Math.abs(it.offsetLeft-20-x);if(dd<best){best=dd;k=i}});bs.forEach((b,i)=>b.setAttribute('aria-current',i===k))},60)},{passive:true});
-}
-rail('#benRail','#benDots');rail('#revRail','#revDots');
-
-/* a tela do app desliza sozinha (sem rolagem dentro do celular) */
-function pan(im){
- if(!im)return;
- const go=()=>{const box=im.parentElement.clientHeight,h=im.getBoundingClientRect().height;const d=Math.min(0,box-h);
-  im.classList.remove('pan');void im.offsetWidth;
-  if(d<-8&&!matchMedia('(prefers-reduced-motion: reduce)').matches){im.style.setProperty('--d',d+'px');im.style.setProperty('--t',Math.max(10,Math.min(22,-d/60))+'s');im.classList.add('pan')}};
- if(im.complete&&im.naturalHeight)go();else im.addEventListener('load',go,{once:true});
-}
-pan(document.querySelector('.stage .screen img'));
-addEventListener('resize',()=>{pan(document.querySelector('.stage .screen img'));pan(document.querySelector('.ts:not([hidden])'))});
-
-/* tour */
-const TOUR=[
- ['Início','Tudo do seu pet num olhar','Perfil do pet, recursos mais usados e a rotina do dia.',['Atalhos para ficha, dieta e telemedicina','Checklist do mês e da semana','Lembretes personalizados']],
- ['Alimentação','O que ele pode comer','Busque ou navegue por categoria, com filtros por nível de segurança.',['Separado por espécie','Frutas, verduras, legumes e sementes','Selo em cada card']],
- ['Detalhe','Selo, medidor e frequência','Nível de segurança, quanto e com que frequência oferecer, e a fonte.',['Medidor de 5 níveis','Fonte da orientação','Adicione à dieta com um toque']],
- ['Dieta','A dieta organizada','Horários e porções, por categoria, frequência ou porção.',['Manhã, tarde e noite','Porções por refeição','Edite quando quiser']],
- ['Assistente','Pergunte o que quiser','Dúvidas por texto ou áudio, considerando a espécie do pet.',['Perguntas prontas','Sinais de alerta','Lembra quando procurar um veterinário']],
- ['Área pet','A saúde em um só lugar','Ficha, histórico de peso, diário e telemedicina.',['Gráfico de peso','Diário de anotações','Videochamada com veterinários']],
- ['Comunidade','Pela toca, a gente se conecta','Compartilhe momentos, tire dúvidas e leia artigos.',['Feed de tutores','Artigos salvos','Busca por tema']],
- ['Pontos','Cuidar bem dá pontos','Troque pontos por descontos e cupons em parceiros.',['Lojas parceiras','Cupons e cashback','Saldo à vista']]
-];
-const pills=$('#pills'),tss=[...document.querySelectorAll('.ts')],tscreen=$('#tscreen'),tdesc=$('#tdesc');let cur=0;
-pills.innerHTML=TOUR.map((s,i)=>`<button class="pill" role="tab" id="pill${i}" aria-selected="${i===0}" aria-controls="tscreen" data-i="${i}">${s[0]}</button>`).join('');
-function show(i){cur=(i+TOUR.length)%TOUR.length;const s=TOUR[cur];
- pills.querySelectorAll('.pill').forEach((b,k)=>b.setAttribute('aria-selected',k===cur));
- tss.forEach((im,k)=>{im.hidden=k!==cur});pan(tss[cur]);tscreen.setAttribute('aria-labelledby','pill'+cur);
- tdesc.innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;
- const p=$('#pill'+cur);pills.scrollTo({left:p.offsetLeft-20,behavior:'smooth'});}
-pills.addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)show(+b.dataset.i)});
-$('#tprev').addEventListener('click',()=>show(cur-1));$('#tnext').addEventListener('click',()=>show(cur+1));
-/* deslizar o dedo na descrição troca de tela */
-let sx=null;tdesc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-tdesc.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
-show(0);
-
-/* planos */
-const bm=$('#bm'),ba=$('#ba'),price=$('#price');
-function plan(a){bm.setAttribute('aria-pressed',!a);ba.setAttribute('aria-pressed',a);price.innerHTML=a?'R$ 202,98<small>/ano</small>':'R$ 19,90<small>/mês</small>'}
-bm.addEventListener('click',()=>plan(false));ba.addEventListener('click',()=>plan(true));
-
-/* barra fixa aparece depois do botão do topo e some na seção final */
-const dock=$('#dock'),hero=$('#heroCta'),fin=$('#baixar');let pastHero=false,atEnd=false;
-const upd=()=>dock.classList.toggle('show',pastHero&&!atEnd);
-new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe(hero);
-new IntersectionObserver(([e])=>{atEnd=e.isIntersecting;upd()},{threshold:.05}).observe(fin);
-
-/* mascotes */
-document.querySelectorAll('img.m').forEach(m=>m.addEventListener('click',()=>{m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')}));
-
-/* lista de espera e lojas */
-const dlg=$('#dlg');
-document.querySelectorAll('.store').forEach(b=>b.addEventListener('click',()=>{try{dlg.showModal()}catch(e){location.hash='baixar'}}));
-$('#dx').addEventListener('click',()=>dlg.close());$('#dgo').addEventListener('click',()=>{dlg.close();setTimeout(()=>$('#mail').focus(),300)});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('#wl').addEventListener('submit',e=>{e.preventDefault();const t=$('#thanks');t.style.display='block';t.textContent='Obrigado! Como este é um protótipo, seu e-mail não foi enviado a lugar nenhum.';e.target.reset()});
-}
-</script>
+<script src="js/mobile.js"></script>
 </body>
 </html>

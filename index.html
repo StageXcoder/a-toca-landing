@@ -12,210 +12,7 @@
 <link rel="alternate" media="only screen and (max-width: 767px)" href="https://stagexcoder.github.io/a-toca-landing/m.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<style>
-@font-face{font-family:"Clash Grotesk";src:url("img/ClashGrotesk-Semibold.otf") format("opentype");font-weight:600;font-display:swap}
-@font-face{font-family:"Clash Grotesk";src:url("img/ClashGrotesk-Medium.otf") format("opentype");font-weight:500;font-display:swap}
-:root{color-scheme:light;--esc:#153F1B;--verde:#00893B;--am:#F2A516;--cr:#F9F2E0;--br:#FFFDF7;--rosa:#F57BA8;--roxo:#7A63FF;--lar:#FF9455;--lima:#B0C90D;--red:#D84A49;--txt:#2F3A2F;--r:32px}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow-x:hidden}
-@supports (overflow:clip){body{overflow-x:clip}}
-
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--cr);color:var(--txt);font:17px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Clash Grotesk",Roboto,Arial,sans-serif;font-weight:600;color:var(--esc);line-height:1.05;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(40px,6vw,76px)}h2{font-size:clamp(32px,4.2vw,52px)}h3{font-size:24px}
-p{margin:0}
-a{color:inherit}
-img{display:block;max-width:100%}
-[hidden]{display:none!important}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--roxo);outline-offset:3px;border-radius:12px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:88px 0}
-.lead{font-size:19px;max-width:620px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.pri{background:var(--verde);color:#fff;box-shadow:0 12px 24px -10px rgba(0,137,59,.6)}
-.btn.am{background:var(--am);color:var(--esc);box-shadow:0 12px 24px -10px rgba(242,165,22,.7)}
-.btn.ghost{background:transparent;color:var(--esc);border:2px solid var(--esc)}
-.btn.light{background:var(--cr);color:var(--esc)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px}
-.ok{background:var(--verde);color:#fff}.mod{background:var(--am);color:var(--esc)}.no{background:var(--red);color:#fff}
-.card{border-radius:var(--r);padding:32px;position:relative;overflow:hidden}
-
-/* nav */
-nav.top{position:sticky;top:0;z-index:50;background:rgba(249,242,224,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(21,63,27,.08)}
-nav.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
-nav.top .logo img{height:38px;width:auto}
-nav.top ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
-nav.top ul a{text-decoration:none;font-weight:500;color:var(--esc)}
-nav.top ul a:hover{color:var(--verde)}
-nav.top .btn{min-height:44px;padding:0 20px;font-size:15px}
-.menu{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;color:var(--esc)}
-@media(max-width:900px){nav.top ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--cr);padding:8px 20px 20px;border-bottom:1px solid rgba(21,63,27,.1)}nav.top ul.open{display:flex}nav.top ul a{display:block;padding:12px 0}.menu{display:block}nav.top .btn{display:none}}
-
-/* hero */
-.hero{background:var(--am);padding:28px 0 64px}
-.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:18px}
-.h-main{background:var(--esc);color:var(--cr);padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;grid-row:span 2}
-.h-main h1{color:var(--cr)}
-.h-main .lead{color:#DCE8D9}
-.h-main .row{display:flex;gap:14px;flex-wrap:wrap}
-.h-facts{display:flex;gap:28px;flex-wrap:wrap;color:#DCE8D9;font-size:15px}
-.h-facts b{display:block;font-family:"Clash Grotesk",Roboto;font-size:30px;color:var(--am);line-height:1.1}
-.h-phone{background:var(--rosa);min-height:560px;display:flex;justify-content:center;align-items:flex-end;padding:40px 20px 0}
-.h-phone .phone{width:280px;margin-bottom:-90px;transform:rotate(-4deg)}
-.float{position:absolute;z-index:2;animation:bob 4s ease-in-out infinite;box-shadow:0 10px 20px -8px rgba(21,63,27,.4)}
-.float.c1{top:40px;left:18px}.float.c2{top:120px;right:16px;animation-delay:.8s}.float.c3{bottom:110px;left:12px;animation-delay:1.6s}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.h-masc{background:var(--roxo);display:flex;align-items:flex-end;justify-content:space-around;padding:20px 20px 0;min-height:190px}
-.h-masc img{height:150px;width:auto;cursor:pointer;transition:transform .3s}
-.h-masc img:hover{transform:translateY(-8px) rotate(-3deg)}
-.hop{animation:hop .6s ease}
-@keyframes hop{30%{transform:translateY(-40px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-10px)}}
-@media(max-width:900px){.bento{grid-template-columns:1fr}.h-main{grid-row:auto;padding:36px 26px}.h-phone{min-height:480px}}
-
-/* phone */
-.phone{background:#101410;border-radius:46px;padding:11px;box-shadow:0 40px 70px -25px rgba(21,63,27,.55),inset 0 0 0 2px #2A302A;position:relative}
-.screen{border-radius:36px;overflow-y:auto;overflow-x:hidden;aspect-ratio:402/874;background:#fff;scrollbar-width:none;overscroll-behavior:contain}
-.screen::-webkit-scrollbar{display:none}
-.screen img{width:100%;height:auto}
-
-/* trust strip */
-.strip{background:var(--esc);color:var(--cr);padding:22px 0;overflow:hidden;font-weight:500;font-size:18px}
-.marq{display:flex;width:max-content;animation:marq 28s linear infinite}
-.strip:hover .marq{animation-play-state:paused}
-.mgrp{display:flex;flex:none}
-.mgrp span{display:flex;align-items:center;gap:12px;padding-right:56px;white-space:nowrap}
-.strip i{width:10px;height:10px;border-radius:50%;background:var(--am);display:inline-block;flex:none}
-@keyframes marq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marq{width:auto;flex-wrap:wrap;justify-content:center}.mgrp+.mgrp{display:none}.mgrp{flex-wrap:wrap;justify-content:center;gap:12px 0}}
-
-/* benefits */
-.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.ben{border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:24px;min-height:340px;overflow:hidden}
-.ben.wide{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px}
-.ben h3{font-size:28px;margin-bottom:12px}
-.ben p{font-size:16px;max-width:44ch}
-.ben .art{height:140px;width:auto;margin:0 -8px -32px auto;flex:none}
-.ben .art.sm{height:110px}
-.ben.wide .btxt{align-self:start}
-.ben.wide .viz{align-self:center}
-.ben .vrow .times{flex:1;align-self:flex-end;margin-bottom:4px}
-.viz{background:var(--br);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--esc)}
-.seals .chip{align-self:flex-start}
-.mtr{margin-top:4px}
-.mtr .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--am) 50%,var(--verde));position:relative;margin:8px 0}
-.mtr i{position:absolute;top:50%;width:8px;height:22px;border-radius:5px;background:var(--esc);border:2px solid #fff;transform:translate(-50%,-50%)}
-.mtr .ends{display:flex;justify-content:space-between;font-size:12px;color:#5B635B}
-.times{display:flex;gap:8px;flex-wrap:wrap}
-.times span{background:rgba(255,253,247,.75);color:var(--esc);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
-.list b{font-family:"Clash Grotesk",Roboto;font-weight:600;font-size:18px}
-.list span{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
-.list span::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid rgba(21,63,27,.3);flex:none;box-sizing:border-box}
-.list span.done{text-decoration:line-through;color:#6B746B}
-.list span.done::before{background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--verde)}
-.chat span{max-width:90%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.4}
-.chat .me{align-self:flex-end;background:var(--cr);border-bottom-right-radius:6px}
-.chat .bot{align-self:flex-start;background:#7B1E4B;color:#fff;border-bottom-left-radius:6px}
-.vrow{display:flex;align-items:flex-end;gap:10px;margin-top:auto}
-.vrow .viz{flex:1}
-@media(max-width:1000px){.bens{grid-template-columns:repeat(2,minmax(0,1fr))}.ben.wide{grid-column:span 2}}
-@media(max-width:700px){.bens{grid-template-columns:1fr}.ben.wide{grid-column:auto;grid-template-columns:1fr}}
-
-/* tour */
-.tour{background:var(--esc);color:var(--cr)}
-.tour h2{color:var(--cr)}
-.tgrid{display:grid;grid-template-columns:1fr 340px 1fr;gap:40px;align-items:center;margin-top:44px}
-.tabs{display:flex;flex-direction:column;gap:10px}
-.tab{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px;border-radius:20px;border:0;background:rgba(249,242,224,.07);color:var(--cr);min-height:56px;transition:background .2s}
-.tab b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(249,242,224,.12);font-family:"Clash Grotesk",Roboto;flex:none}
-.tab[aria-selected=true]{background:var(--am);color:var(--esc)}
-.tab[aria-selected=true] b{background:var(--esc);color:var(--am)}
-.tdesc h3{color:var(--am);font-size:36px;margin-bottom:16px}
-.tdesc p{color:#DCE8D9;font-size:18px}
-.tdesc ul{padding:0;margin:20px 0 0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.tdesc li{display:flex;gap:10px;color:#DCE8D9}
-.tdesc li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
-.hint{font-size:14px;color:#9FB59C;text-align:center;margin-top:14px}
-@media(max-width:1000px){.tgrid{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tab{flex:none;scroll-snap-align:start}.tgrid .phone{width:300px;margin:0 auto}}
-
-/* reviews */
-.rev{background:var(--lima)}
-.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.arrows{display:flex;gap:10px}
-.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid var(--esc);background:transparent;color:var(--esc);font-size:22px}
-.arrows button:hover{background:var(--esc);color:var(--lima)}
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:8px;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.quote{flex:0 0 min(420px,86%);scroll-snap-align:start;background:var(--br);display:flex;flex-direction:column;gap:20px;justify-content:space-between}
-.quote p{font-size:19px;color:var(--esc)}
-.who{display:flex;gap:14px;align-items:center}
-.who img{width:56px;height:56px;border-radius:50%;object-fit:contain;padding:4px}
-.who b{display:block;color:var(--esc)}
-.who span{font-size:14px;color:#5B635B}
-.stars{color:var(--am);letter-spacing:2px;font-size:18px}
-
-/* pricing */
-.toggle{display:inline-flex;background:var(--br);border-radius:999px;padding:6px;margin-top:28px;border:1px solid rgba(21,63,27,.1)}
-.toggle button{border:0;background:transparent;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;color:var(--esc)}
-.toggle button[aria-pressed=true]{background:var(--esc);color:var(--cr)}
-.save{background:var(--am);color:var(--esc);font-size:12px;padding:3px 8px;border-radius:99px;margin-left:6px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px;max-width:920px}
-.plan{background:var(--br);display:flex;flex-direction:column;gap:18px}
-.plan.vip{background:var(--esc);color:var(--cr)}
-.plan.vip h3{color:var(--am)}
-.price{font-family:"Clash Grotesk",Roboto;font-size:52px;font-weight:600;color:var(--esc);line-height:1}
-.plan.vip .price{color:var(--cr)}
-.price small{font-size:18px;font-family:Roboto;font-weight:500}
-.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.plan li{display:flex;gap:10px}
-.plan li::before{content:"✓";color:var(--verde);font-weight:700}
-.plan.vip li::before{color:var(--am)}
-.plan .btn{margin-top:auto}
-.tag{position:absolute;top:24px;right:24px;background:var(--rosa);color:var(--esc);font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px}
-@media(max-width:760px){.plans{grid-template-columns:1fr}}
-
-/* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
-.faq img{height:220px;width:auto;margin-top:28px}
-details{background:var(--br);border-radius:24px;padding:4px 24px;margin-bottom:12px}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;color:var(--esc);cursor:pointer;font-size:18px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:28px;font-weight:400;transition:transform .25s;flex:none}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 20px}
-@media(max-width:900px){.faq{grid-template-columns:1fr}.faq img{display:none}}
-
-/* final cta */
-.final{background:var(--verde);color:#fff;padding:0}
-.fbox{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:20px}
-.fbox .txt{padding:80px 0;display:flex;flex-direction:column;gap:22px}
-.fbox h2{color:#fff}
-.fbox .lead{color:#E3F2E6}
-form.wl{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
-form.wl input{flex:1 1 240px;min-height:52px;border-radius:999px;border:0;padding:0 22px;font-size:16px;color:var(--esc)}
-.thanks{display:none;background:rgba(255,255,255,.14);border-radius:20px;padding:16px 20px}
-.fbox .art{display:flex;justify-content:center;align-items:flex-end;height:100%}
-.fbox .art img{height:340px;width:auto}
-@media(max-width:900px){.fbox{grid-template-columns:1fr}.fbox .art img{height:220px}.fbox .txt{padding:64px 0 0}}
-
-footer{background:var(--esc);color:#C9D6C6;padding:48px 0;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer img{height:34px;width:auto;filter:brightness(0) invert(.93) sepia(.3)}
-
-/* modal */
-dialog{border:0;border-radius:32px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--cr);box-shadow:0 40px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(21,63,27,.55)}
-.mbody{padding:36px;display:flex;flex-direction:column;gap:16px;text-align:center;align-items:center}
-.mbody img{height:120px;width:auto}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--br);font-size:22px;color:var(--esc)}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -223,10 +20,12 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="A Toca, início"><img src="img/logo.png" alt="A Toca"></a>
     <ul id="links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#publico">Público</a></li>
       <li><a href="#recursos">Recursos</a></li>
-      <li><a href="#tour">Como funciona</a></li>
-      <li><a href="#planos">Planos</a></li>
-      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="#tour">Telas do app</a></li>
+      <li><a href="#equipe">Equipe</a></li>
     </ul>
     <a class="btn pri" href="#baixar">Começar grátis</a>
     <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="links">
@@ -257,7 +56,8 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
       <span class="chip ok float c1">✓ Permitido</span>
       <span class="chip mod float c2">! Com moderação</span>
       <span class="chip no float c3">× Não recomendado</span>
-      <div class="phone"><div class="screen" tabindex="0" aria-label="Tela inicial do app, role para ver mais"><img src="img/app-home.png" alt="Tela inicial do A Toca com o perfil do coelho Oreo, recursos, checklist e lembretes"></div></div>
+      <div class="phone"><div class="screen hcar" id="hcar" role="region" aria-roledescription="carrossel" aria-label="Telas do app"><div class="htrack" id="htrack"><img src="img/app-home.png" alt="Tela Início do app A Toca" data-n="Início"><img src="img/app-alim.png" alt="Tela Alimentação do app A Toca" data-n="Alimentação"><img src="img/app-detalhe.png" alt="Tela Detalhe do alimento do app A Toca" data-n="Detalhe do alimento"><img src="img/app-ia.png" alt="Tela Assistente do app A Toca" data-n="Assistente"><img src="img/app-areapet.png" alt="Tela Área pet do app A Toca" data-n="Área pet"><img src="img/app-comunidade.png" alt="Tela Comunidade do app A Toca" data-n="Comunidade"></div></div></div>
+      <div class="hctrl"><button id="hprev" aria-label="Tela anterior">‹</button><span class="hcap" id="hcap" aria-live="polite">Início</span><span class="hdots" id="hdots"></span><button id="hnext" aria-label="Próxima tela">›</button></div>
     </div>
     <div class="card h-masc" aria-label="Mascotes do A Toca, clique para pular">
       <img src="img/img5667_t.png" alt="Coelho com uma cenoura" class="m">
@@ -270,6 +70,31 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
 <div class="strip" aria-label="Alimentos classificados por espécie. Assistente de IA 24 horas. Telemedicina com veterinários. 100% em português. Dieta com horários e porções. Comunidade de tutores"><div class="marq" aria-hidden="true"><div class="mgrp"><span><i></i>Alimentos classificados por espécie</span><span><i></i>Assistente de IA 24 horas</span><span><i></i>Telemedicina com veterinários</span><span><i></i>100% em português</span><span><i></i>Dieta com horários e porções</span><span><i></i>Comunidade de tutores</span></div><div class="mgrp"><span><i></i>Alimentos classificados por espécie</span><span><i></i>Assistente de IA 24 horas</span><span><i></i>Telemedicina com veterinários</span><span><i></i>100% em português</span><span><i></i>Dieta com horários e porções</span><span><i></i>Comunidade de tutores</span></div></div></div>
 
 
+
+<section id="sobre">
+  <div class="wrap sobre">
+    <div><h2>Um app feito para quem cuida dos pequenos.</h2><p class="lead" style="margin-top:18px">A Toca nasceu no Projeto Integrador: Interface, do curso de Design Digital da PUC-Campinas, em parceria com a Levva, dentro da temática “Promovendo acesso à alimentação saudável”. Pesquisando o tema, percebemos que tutores de coelhos e pequenos roedores quase não têm ferramentas pensadas para eles.</p></div>
+    <div class="card obj"><h3>Nossos objetivos</h3><ul><li>Ajudar o tutor a saber o que o pet pode comer</li><li>Organizar a rotina de cuidados num só lugar</li><li>Aproximar tutores, veterinários e a comunidade</li></ul><p class="note">Projeto desenvolvido com a metodologia do Duplo Diamante: descobrir, definir, desenvolver e entregar.</p></div>
+  </div>
+</section>
+
+<section class="prob" id="problema">
+  <div class="wrap">
+    <h2>O problema: informação demais, certeza de menos.</h2>
+    <p class="lead" style="margin-top:16px">A pergunta mais comum dos tutores parece simples: <b>“Meu coelho pode comer alface?”</b> A resposta, na internet, quase nunca é.</p>
+    <div class="pains"><div class="pain"><span class="pn">1</span><h3>Informação espalhada</h3><p>Sites, vídeos e grupos dizem coisas diferentes sobre o mesmo alimento.</p></div><div class="pain"><span class="pn">2</span><h3>Erros que custam caro</h3><p>Um alimento errado pode causar problemas digestivos sérios em coelhos e roedores.</p></div><div class="pain"><span class="pn">3</span><h3>Rotina difícil de manter</h3><p>Feno, água, ração, peso e consultas: é fácil esquecer alguma coisa.</p></div><div class="pain"><span class="pn">4</span><h3>Pouco apoio especializado</h3><p>Nem todo veterinário atende pets exóticos, e a dúvida aparece a qualquer hora.</p></div></div>
+    <div class="nums"><div><b>2,17 milhões</b><span>de roedores de estimação no Brasil (2014)</span></div><div><b>468 mil</b><span>coelhos de estimação no Brasil (2021)</span></div><p class="note">Dados levantados pelo grupo na pesquisa do projeto.</p></div>
+  </div>
+</section>
+
+<section id="publico">
+  <div class="wrap">
+    <h2>Para quem é a A Toca.</h2>
+    <p class="lead" style="margin-top:16px">Tutores de coelhos e pequenos roedores que querem cuidar bem, sem precisar virar especialistas.</p>
+    <div class="species"><span>Coelhos</span><span>Porquinhos-da-índia</span><span>Chinchilas</span><span>Gerbils</span><span>Hamsters</span></div>
+    <div class="pers"><div class="per"><img src="img/coelho_t.png" alt="" style="background:var(--rosa)"><div><h3>Tutor de primeira viagem</h3><p>Adotou há pouco tempo e ainda está aprendendo o que o pet pode comer.</p></div></div><div class="per"><img src="img/porquinho_t.png" alt="" style="background:var(--am)"><div><h3>Tutor dedicado</h3><p>Já cuida há anos e quer dieta, peso e consultas organizados num só lugar.</p></div></div><div class="per"><img src="img/chinchila_t.png" alt="" style="background:var(--roxo)"><div><h3>Família com mais de um pet</h3><p>Cuida de espécies diferentes e precisa de orientações separadas para cada uma.</p></div></div></div>
+  </div>
+</section>
 
 <section id="recursos">
   <div class="wrap">
@@ -335,6 +160,15 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   </div>
 </section>
 
+<section class="team" id="equipe">
+  <div class="wrap">
+    <h2>Quem fez a A Toca.</h2>
+    <p class="lead" style="margin-top:16px">Estudantes de Design Digital da PUC-Campinas. Clique para falar com cada um.</p>
+    <!-- CONTATOS: troque os links COLOQUE-AQUI pelos perfis reais de cada integrante -->
+    <div class="members"><div class="mem"><img src="img/img5667_t.png" alt="" style="background:var(--rosa)"><h3>Ana Beatriz</h3><p>Solução e benchmark</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div><div class="mem"><img src="img/porquinho_t.png" alt="" style="background:var(--am)"><h3>Isabella Faustino</h3><p>Problema e contexto</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div><div class="mem"><img src="img/coelho_t.png" alt="" style="background:var(--lima)"><h3>Pietro Lucas Soares</h3><p>Marca, processo de design e style guide</p><div class="links"><a href="https://github.com/StageXcoder" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="mem"><img src="img/espia_t.png" alt="" style="background:var(--roxo)"><h3>Pietro Floresti</h3><p>Identidade visual e ilustrações</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div><div class="mem"><img src="img/chinchila_t.png" alt="" style="background:var(--verde)"><h3>Stefanie Faria</h3><p>Validação e acessibilidade</p><div class="links"><a href="https://www.linkedin.com/in/COLOQUE-AQUI" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/COLOQUE-AQUI" target="_blank" rel="noopener">Instagram</a></div></div></div>
+  </div>
+</section>
+
 <section class="final" id="baixar">
   <div class="wrap fbox">
     <div class="txt">
@@ -373,73 +207,6 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   </div>
 </dialog>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-/* menu */
-const menu=$('#menu'),links=$('#links');
-menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
-
-/* mascotes pulam */
-document.querySelectorAll('.h-masc img').forEach(m=>m.addEventListener('click',()=>{m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')}));
-
-
-
-/* tour */
-const TOUR=[
- {n:'Início',img:'app-home.png',t:'Tudo do seu pet num olhar',p:'A tela inicial mostra o perfil do pet, os recursos mais usados e a rotina do dia.',l:['Atalhos para ficha, dieta e telemedicina','Checklist do mês e da semana','Lembretes como “trocar a água” e “consulta”']},
- {n:'Alimentação',img:'app-alim.png',t:'O que ele pode comer',p:'Busque um alimento ou navegue por categoria. Os filtros mostram só o que é permitido, com moderação ou não recomendado.',l:['Separado por espécie','Frutas, verduras, legumes e sementes','Selo de segurança em cada card']},
- {n:'Detalhe',img:'app-detalhe.png',t:'Selo, medidor e frequência',p:'Toque num alimento para ver o nível de segurança, quanto e com que frequência oferecer e a fonte da informação.',l:['Medidor de 5 níveis','Fonte de cada orientação','Adicione à dieta com um toque']},
- {n:'Dieta',img:'app-dieta.png',t:'A dieta do seu pet, organizada',p:'Monte a dieta com horários e porções e veja tudo por categoria, frequência ou porção.',l:['Manhã, tarde e noite','Porções por refeição','Edite quando quiser']},
- {n:'Assistente',img:'app-ia.png',t:'Pergunte o que quiser',p:'O assistente responde dúvidas sobre o seu pet por texto ou áudio, considerando a espécie e o perfil dele.',l:['Perguntas prontas para começar','Respostas com sinais de alerta','Lembra quando procurar um veterinário']},
- {n:'Área pet',img:'app-areapet.png',t:'A saúde em um só lugar',p:'Ficha do pet, histórico de peso, diário e telemedicina, com mais de um pet por conta.',l:['Gráfico de peso por semana','Diário de anotações','Videochamada com veterinários']},
- {n:'Comunidade',img:'app-comunidade.png',t:'Pela toca, a gente se conecta',p:'Compartilhe momentos, tire dúvidas com outros tutores e leia artigos sobre alimentação, saúde e cuidados.',l:['Feed de tutores','Artigos salvos para depois','Busca por tema']},
- {n:'Pontos',img:'app-pontos.png',t:'Cuidar bem dá pontos',p:'Complete atividades da rotina e troque os pontos por descontos e cupons em lojas parceiras.',l:['Lojas parceiras','Cupons e cashback','Saldo sempre à vista']}
-];
-const tabs=$('#tabs'),tscreen=$('#tscreen'),tdesc=$('#tdesc'),tss=[...document.querySelectorAll('.ts')];let cur=0;
-tabs.innerHTML=TOUR.map((s,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===0}" aria-controls="tscreen" data-i="${i}"><b>${i+1}</b>${s.n}</button>`).join('');
-function show(i){cur=i;const s=TOUR[i];
- tabs.querySelectorAll('.tab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
- tss.forEach((im,k)=>{im.hidden=k!==i});tscreen.scrollTop=0;tscreen.setAttribute('aria-labelledby','tab'+i);
- tdesc.innerHTML=`<h3>${s.t}</h3><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- tdesc.classList.remove('pop');void tdesc.offsetWidth;tdesc.classList.add('pop');}
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
-tabs.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1;show((cur+d+TOUR.length)%TOUR.length);$('#tab'+cur).focus()});
-show(0);
-
-const track=$('#track');
-const step=d=>{const c=track.querySelector('.quote');track.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'})};
-$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});track.tabIndex=0;
-
-/* planos */
-const bm=$('#bm'),ba=$('#ba'),price=$('#price');
-function plan(a){bm.setAttribute('aria-pressed',!a);ba.setAttribute('aria-pressed',a);price.innerHTML=a?'R$ 202,98<small>/ano</small>':'R$ 19,90<small>/mês</small>';price.classList.remove('pop');void price.offsetWidth;price.classList.add('pop')}
-bm.addEventListener('click',()=>plan(false));ba.addEventListener('click',()=>plan(true));
-
-/* faq */
-const FAQ=[
- ['Para quais pets a A Toca funciona?','Coelhos, porquinhos-da-índia, chinchilas, gerbils e hamsters. Cada espécie tem orientações próprias, porque o que é seguro para um pode não ser para outro.'],
- ['De onde vêm as informações sobre alimentos?','Cada alimento mostra a fonte da orientação dentro do app. Mesmo assim, a A Toca não substitui o veterinário: na dúvida, consulte um profissional.'],
- ['O app é gratuito?','Sim. A consulta de alimentos, o checklist, os lembretes, a comunidade e o assistente fazem parte do plano gratuito. O Clube A Toca adiciona telemedicina, mais controle da dieta e mais descontos.'],
- ['Como funciona o teste grátis do Clube?','Você usa o Clube por 7 dias sem pagar. Depois, a assinatura começa só se você quiser, e dá para cancelar quando preferir.'],
- ['Posso cadastrar mais de um pet?','Pode. Na área pet você troca de pet com um toque, e cada um tem sua ficha, dieta e histórico.'],
- ['Como o assistente de IA ajuda?','Ele responde dúvidas por texto ou áudio levando em conta a espécie e o perfil do pet, aponta sinais de alerta e avisa quando é hora de procurar um veterinário.']
-];
-$('#faqs').innerHTML=FAQ.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-/* lista de espera e lojas */
-const dlg=$('#dlg');
-document.querySelectorAll('.store').forEach(b=>b.addEventListener('click',()=>{try{dlg.showModal()}catch(e){location.hash='baixar'}}));
-$('#dx').addEventListener('click',()=>dlg.close());$('#dgo').addEventListener('click',()=>{dlg.close();setTimeout(()=>$('#mail').focus(),300)});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('#wl').addEventListener('submit',e=>{e.preventDefault();const t=$('#thanks');t.style.display='block';t.textContent='Obrigado! Como este é um protótipo, seu e-mail não foi enviado a lugar nenhum. No lançamento, a lista de espera vai funcionar de verdade.';e.target.reset()});
-
-/* aparecer ao rolar */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-}
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
