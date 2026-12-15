@@ -77,10 +77,28 @@ header.top a.mini{min-height:40px;padding:0 16px;border-radius:999px;background:
 .dots button{position:relative}
 
 /* benefícios */
-.ben{border-radius:28px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.ben h3{margin-bottom:6px}.ben p{font-size:15px}
-.ben .big{font-family:"Clash Grotesk",Roboto;font-weight:600;font-size:46px;line-height:1}
-.ben img{height:90px;width:auto;align-self:flex-end}
+.ben{border-radius:28px;padding:22px;min-height:360px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.ben h3{margin-bottom:8px;font-size:22px}.ben p{font-size:15px}
+.ben .art{height:96px;width:auto;margin:0 -6px -22px auto;flex:none}
+.ben .art.sm{height:80px}
+.viz{background:var(--br);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--esc)}
+.seals .chip{align-self:flex-start}
+.mtr{margin-top:4px}
+.mtr .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--am) 50%,var(--verde));position:relative;margin:8px 0}
+.mtr i{position:absolute;top:50%;width:8px;height:22px;border-radius:5px;background:var(--esc);border:2px solid #fff;transform:translate(-50%,-50%)}
+.mtr .ends{display:flex;justify-content:space-between;font-size:12px;color:#5B635B}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times span{background:rgba(255,253,247,.75);color:var(--esc);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+.list b{font-family:"Clash Grotesk",Roboto;font-weight:600;font-size:18px}
+.list span{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.list span::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid rgba(21,63,27,.3);flex:none;box-sizing:border-box}
+.list span.done{text-decoration:line-through;color:#6B746B}
+.list span.done::before{background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--verde)}
+.chat span{max-width:90%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.4}
+.chat .me{align-self:flex-end;background:var(--cr);border-bottom-right-radius:6px}
+.chat .bot{align-self:flex-start;background:#7B1E4B;color:#fff;border-bottom-left-radius:6px}
+.vrow{display:flex;align-items:flex-end;gap:10px;margin-top:auto}
+.vrow .viz{flex:1}
 
 /* tour */
 .tour{background:var(--esc);color:var(--cr)}
@@ -199,12 +217,7 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
 
 <section id="recursos">
   <div class="pad"><h2>Menos dúvida, mais cuidado.</h2><p class="sub">Deslize para ver tudo o que a A Toca faz.</p></div>
-  <div class="rail" id="benRail">
-    <div class="ben" style="background:var(--esc);color:var(--cr)"><span class="big" style="color:var(--am)">✓</span><div><h3 style="color:var(--cr)">Alimentação sem achismo</h3><p>Selo, medidor e frequência para cada alimento, separado por espécie.</p></div></div>
-    <div class="ben" style="background:var(--rosa)"><img src="img/coelho_t.png" alt=""><div><h3>Dieta montada em minutos</h3><p>Escolha os alimentos, defina horário e porção. Tudo organizado.</p></div></div>
-    <div class="ben" style="background:var(--roxo);color:#fff"><img src="img/chinchila_t.png" alt=""><div><h3 style="color:#fff">Rotina que não esquece</h3><p>Checklist de ração, água e feno, lembretes e diário.</p></div></div>
-    <div class="ben" style="background:var(--am)"><span class="big">24h</span><div><h3>Ajuda quando bate a dúvida</h3><p>Assistente por texto ou áudio e telemedicina com veterinários.</p></div></div>
-  </div>
+  <div class="rail" id="benRail"><div class="ben" style="background:var(--esc);color:#DCE8D9"><div class="btxt"><h3 style="color:var(--cr)">Alimentação sem achismo</h3><p>Cada alimento vem com selo, medidor e frequência, separado por espécie. Nada de buscar em dez sites que se contradizem.</p></div><div class="viz seals"><span class="chip ok">✓ Permitido</span><span class="chip mod">! Com moderação</span><span class="chip no">× Não recomendado</span><div class="mtr"><div class="bar"><i style="left:52%"></i></div><div class="ends"><span>Não recomendado</span><span>Permitido</span></div></div></div></div><div class="ben" style="background:var(--rosa)"><div class="btxt"><h3>Dieta montada em minutos</h3><p>Escolha os alimentos, defina horário e porção. Tudo organizado por categoria.</p></div><div class="vrow"><div class="times"><span>Manhã</span><span>Tarde</span><span>Noite</span></div><img class="art" src="img/coelho_t.png" alt=""></div></div><div class="ben" style="background:var(--roxo);color:#fff"><div class="btxt"><h3 style="color:#fff">Rotina que não esquece</h3><p>Checklist de ração, água e feno, lembretes personalizados e um diário.</p></div><div class="vrow"><div class="viz list"><b>Hoje</b><span class="done">Ração</span><span class="done">Água fresca</span><span>Feno à vontade</span></div><img class="art sm" src="img/chinchila_t.png" alt=""></div></div><div class="ben" style="background:var(--am)"><div class="btxt"><h3>Ajuda quando bate a dúvida</h3><p>Pergunte ao assistente por texto ou áudio, a qualquer hora. Se precisar, fale com um veterinário pela telemedicina.</p></div><div class="viz chat"><span class="me">O Oreo está espirrando bastante. É normal?</span><span class="bot">Espirros de vez em quando podem ser poeira do feno. Se continuarem ou vierem com secreção, procure um veterinário.</span></div></div></div>
   <div class="dots" id="benDots" aria-label="Benefícios"></div>
 </section>
 
