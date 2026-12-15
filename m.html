@@ -61,9 +61,10 @@ header.top a.mini{min-height:40px;padding:0 16px;border-radius:999px;background:
 
 /* celular */
 .phone{background:#101410;border-radius:38px;padding:9px;box-shadow:0 30px 60px -24px rgba(21,63,27,.6),inset 0 0 0 2px #2A302A}
-.screen{border-radius:30px;overflow-y:auto;overflow-x:hidden;height:504px;background:#fff;scrollbar-width:none;overscroll-behavior:contain}
-.screen::-webkit-scrollbar{display:none}
-.screen img{width:100%;height:auto;display:block}
+.screen{position:relative;border-radius:30px;overflow:hidden;height:504px;background:#fff;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.screen img{width:100%;height:auto;display:block;will-change:transform}
+.screen img.pan{animation:pan var(--t,16s) ease-in-out infinite}
+@keyframes pan{0%,14%{transform:translateY(0)}46%,60%{transform:translateY(var(--d,0px))}92%,100%{transform:translateY(0)}}
 
 /* letreiro */
 .strip{background:var(--esc);color:var(--cr);padding:14px 0;overflow:hidden;font-weight:500;font-size:15px}
@@ -211,7 +212,7 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
   <div class="seals" aria-label="Selos do app: Permitido, Com moderação, Não recomendado"><span class="chip ok">✓ Permitido</span><span class="chip mod">! Com moderação</span><span class="chip no">× Não recomendado</span></div>
   <div class="stage">
     <div class="blob"></div>
-    <div class="phone"><div class="screen" tabindex="0" aria-label="Tela inicial do app, role para ver mais"><img src="img/app-home.png" alt="Tela inicial do A Toca com o perfil do coelho Oreo"></div></div>
+    <div class="phone"><div class="screen"><img src="img/app-home.png" alt="Tela inicial do A Toca com o perfil do coelho Oreo"></div></div>
   </div>
 </section>
 
@@ -229,10 +230,10 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
 </section>
 
 <section class="tour" id="tour">
-  <div class="pad"><h2>Conheça o app por dentro.</h2><p class="sub">Toque nas abas e role a tela do celular.</p></div>
+  <div class="pad"><h2>Conheça o app por dentro.</h2><p class="sub">Toque nas abas para ver cada tela do app.</p></div>
   <div class="pills" role="tablist" id="pills" aria-label="Telas do app"></div>
   <div class="pad">
-    <div class="phone tphone"><div class="screen" id="tscreen" tabindex="0" role="tabpanel">
+    <div class="phone tphone"><div class="screen" id="tscreen" role="tabpanel">
       <img class="ts" src="img/app-home.png" alt="Tela Início do app A Toca">
       <img class="ts" src="img/app-alim.png" alt="Tela Alimentação do app A Toca" hidden>
       <img class="ts" src="img/app-detalhe.png" alt="Tela Detalhe do alimento do app A Toca" hidden>
@@ -242,7 +243,6 @@ dialog::backdrop{background:rgba(21,63,27,.55)}
       <img class="ts" src="img/app-comunidade.png" alt="Tela Comunidade do app A Toca" hidden>
       <img class="ts" src="img/app-pontos.png" alt="Tela Pontos do app A Toca" hidden>
     </div></div>
-    <p class="hint">Role dentro da tela ↕</p>
     <div class="tdesc" id="tdesc" aria-live="polite"></div>
     <div class="tnav"><button id="tprev" aria-label="Tela anterior">← Anterior</button><button id="tnext" aria-label="Próxima tela">Próxima →</button></div>
   </div>
@@ -343,6 +343,17 @@ function rail(railSel,dotsSel){
 }
 rail('#benRail','#benDots');rail('#revRail','#revDots');
 
+/* a tela do app desliza sozinha (sem rolagem dentro do celular) */
+function pan(im){
+ if(!im)return;
+ const go=()=>{const box=im.parentElement.clientHeight,h=im.getBoundingClientRect().height;const d=Math.min(0,box-h);
+  im.classList.remove('pan');void im.offsetWidth;
+  if(d<-8&&!matchMedia('(prefers-reduced-motion: reduce)').matches){im.style.setProperty('--d',d+'px');im.style.setProperty('--t',Math.max(10,Math.min(22,-d/60))+'s');im.classList.add('pan')}};
+ if(im.complete&&im.naturalHeight)go();else im.addEventListener('load',go,{once:true});
+}
+pan(document.querySelector('.stage .screen img'));
+addEventListener('resize',()=>{pan(document.querySelector('.stage .screen img'));pan(document.querySelector('.ts:not([hidden])'))});
+
 /* tour */
 const TOUR=[
  ['Início','Tudo do seu pet num olhar','Perfil do pet, recursos mais usados e a rotina do dia.',['Atalhos para ficha, dieta e telemedicina','Checklist do mês e da semana','Lembretes personalizados']],
@@ -358,7 +369,7 @@ const pills=$('#pills'),tss=[...document.querySelectorAll('.ts')],tscreen=$('#ts
 pills.innerHTML=TOUR.map((s,i)=>`<button class="pill" role="tab" id="pill${i}" aria-selected="${i===0}" aria-controls="tscreen" data-i="${i}">${s[0]}</button>`).join('');
 function show(i){cur=(i+TOUR.length)%TOUR.length;const s=TOUR[cur];
  pills.querySelectorAll('.pill').forEach((b,k)=>b.setAttribute('aria-selected',k===cur));
- tss.forEach((im,k)=>{im.hidden=k!==cur});tscreen.scrollTop=0;tscreen.setAttribute('aria-labelledby','pill'+cur);
+ tss.forEach((im,k)=>{im.hidden=k!==cur});pan(tss[cur]);tscreen.setAttribute('aria-labelledby','pill'+cur);
  tdesc.innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;
  const p=$('#pill'+cur);pills.scrollTo({left:p.offsetLeft-20,behavior:'smooth'});}
 pills.addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)show(+b.dataset.i)});
